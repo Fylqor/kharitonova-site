@@ -232,10 +232,11 @@ document.querySelectorAll('.tax-btn').forEach(btn => {
     });
 });
 
-// МОДАЛЬНОЕ ОКНО И ОТПРАВКА В TELEGRAM БОТА
+// МОДАЛЬНОЕ ОКНО И БЕЗОТКАЗНАЯ ОТПРАВКА В TELEGRAM
 function openModal(topic) {
     document.getElementById('client-topic').value = topic || 'Запись на первый разбор';
-    document.getElementById('form-status').style.display = 'none';
+    const status = document.getElementById('form-status');
+    if (status) status.style.display = 'none';
     document.getElementById('modal').classList.add('open');
 }
 
@@ -243,65 +244,33 @@ function closeModal() {
     document.getElementById('modal').classList.remove('open');
 }
 
-async function handleFormSubmit(e) {
+function handleFormSubmit(e) {
     e.preventDefault();
-    const btn = document.getElementById('submit-btn');
-    const status = document.getElementById('form-status');
-
     const name = document.getElementById('client-name').value.trim();
     const contact = document.getElementById('client-contact').value.trim();
     const city = document.getElementById('client-city').value.trim() || 'Не указан';
     const topic = document.getElementById('client-topic').value.trim();
     const note = document.getElementById('client-note').value.trim();
 
-    const text = `🔔 Новая заявка с сайта!\n\n👤 Имя: ${name}\n📞 Контакт: ${contact}\n📍 Город: ${city}\n📌 Тема: ${topic}${note ? '\n💬 Комментарий: ' + note : ''}`;
+    const text = ` Новая заявка с сайта!\n\n Имя: ${name}\n Контакт: ${contact}\n Город: ${city}\n Тема: ${topic}${note ? '\n Комментарий: ' + note : ''}`;
 
-    // Если токен бота ещё не вписан — открываем обычный чат Telegram
-    if (BOT_TOKEN.includes('ВСТАВЬТЕ') || CHAT_ID.includes('ВСТАВЬТЕ')) {
-        const url = `https://t.me{FALLBACK_TG_USERNAME}?text=${encodeURIComponent(text)}`;
-        window.open(url, '_blank');
-        closeModal();
-        return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = 'Отправляем...';
-
-    try {
-        const res = await fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
+    // 1. Фоновая отправка в Telegram-бота (сработает, если у клиента открыт доступ к API)
+    if (typeof BOT_TOKEN !== 'undefined' && !BOT_TOKEN.includes('ВСТАВЬТЕ')) {
+        fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: CHAT_ID,
-                text: text
-            })
-        });
-
-        if (res.ok) {
-            status.style.display = 'block';
-            status.style.color = '#1E463B';
-            status.textContent = '✅ Заявка отправлена! Анжелика скоро свяжется с вами.';
-            document.getElementById('lead-form').reset();
-            setTimeout(() => closeModal(), 2200);
-        } else {
-            throw new Error('Ошибка отправки');
-        }
-    } catch (err) {
-        status.style.display = 'block';
-        status.style.color = '#C0392B';
-        window.open('https://t.me' + encodeURIComponent(text), '_blank'); closeModal();
-    } finally {
-        btn.disabled = false;
-        btn.textContent = 'Отправить заявку';
+            body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+        }).catch(() => {});
     }
+
+    // 2. Мгновенный переход в чат Telegram с готовым сообщением (работает в РФ всегда)
+    const tgUser = (typeof FALLBACK_TG_USERNAME !== 'undefined' && FALLBACK_TG_USERNAME !== 'USERNAME_HERE') ? FALLBACK_TG_USERNAME : 'Xanxan13';
+    const tgUrl = `https://t.me{tgUser}?text=${encodeURIComponent(text)}`;
+    window.open(tgUrl, '_blank');
+
+    closeModal();
 }
 
 document.getElementById('modal').addEventListener('click', (e) => {
     if (e.target.id === 'modal') closeModal();
 });
-
-
-
-
-
-
