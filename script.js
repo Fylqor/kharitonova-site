@@ -265,7 +265,7 @@ function handleFormSubmit(e) {
 
     // 2. Мгновенный переход в чат Telegram с готовым сообщением (работает в РФ всегда)
     const tgUser = (typeof FALLBACK_TG_USERNAME !== 'undefined' && FALLBACK_TG_USERNAME !== 'USERNAME_HERE') ? FALLBACK_TG_USERNAME : 'Xanxan13';
-    const tgUrl = "https://t.me" + encodeURIComponent(text);
+    const tgUrl = "https://" + "t.me/" + "Xanxan13?text=" + encodeURIComponent(text);
     window.open(tgUrl, '_blank');
 
     closeModal();
@@ -274,6 +274,7 @@ function handleFormSubmit(e) {
 document.getElementById('modal').addEventListener('click', (e) => {
     if (e.target.id === 'modal') closeModal();
 });
+
 
 
 
