@@ -25,7 +25,7 @@
             <li><a href="#reviews">Отзывы (96)</a></li>
             <li><a href="#faq">Вопросы</a></li>
         </ul>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="ССЫЛКА_НА_АВИТО" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="7" cy="8" r="4.5" fill="#00AAFF"/><circle cx="17" cy="7" r="3.5" fill="#965EEB"/><circle cx="8" cy="17" r="3" fill="#04E061"/><circle cx="16.5" cy="16.5" r="5" fill="#FF4053"/></svg> Профиль на Авито</a><button class="btn btn-primary btn-sm" onclick="openModal('Запись на первый разбор')">Записаться на первый разбор</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="ССЫЛКА_НА_АВИТО" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="7" cy="8" r="4.5" fill="#00AAFF"/><circle cx="17" cy="7" r="3.5" fill="#965EEB"/><circle cx="8" cy="17" r="3" fill="#04E061"/><circle cx="16.5" cy="16.5" r="5" fill="#FF4053"/></svg> Профиль на Авито</a><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="openAvitoModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="7" cy="8" r="4.5" fill="#00AAFF"/><circle cx="17" cy="7" r="3.5" fill="#965EEB"/><circle cx="8" cy="17" r="3" fill="#04E061"/><circle cx="16.5" cy="16.5" r="5" fill="#FF4053"/></svg> Профиль на Авито</button><button class="btn btn-primary btn-sm" onclick="openModal('Запись на первый разбор')">Записаться на первый разбор</button></div></div>
     </div>
 </header>
 
@@ -44,6 +44,7 @@
                 <div class="hero-actions">
                     <button class="btn btn-primary" onclick="openModal('Запись на первый разбор')">Записаться на первый разбор</button>
                     <a href="ССЫЛКА_НА_АВИТО" target="_blank" rel="noopener" class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="7" cy="8" r="4.5" fill="#00AAFF"/><circle cx="17" cy="7" r="3.5" fill="#965EEB"/><circle cx="8" cy="17" r="3" fill="#04E061"/><circle cx="16.5" cy="16.5" r="5" fill="#FF4053"/></svg> Объекты на Авито</a>
+                    <button type="button" class="btn btn-outline" onclick="openAvitoModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="7" cy="8" r="4.5" fill="#00AAFF"/><circle cx="17" cy="7" r="3.5" fill="#965EEB"/><circle cx="8" cy="17" r="3" fill="#04E061"/><circle cx="16.5" cy="16.5" r="5" fill="#FF4053"/></svg> Объекты на Авито</button>
                     <a href="#calculators" class="btn btn-outline">Рассчитать ипотеку и налог</a>
                 </div>
                 <div class="hero-stats">
@@ -329,9 +330,21 @@
     </div>
 </div>
 
-<script src="script.js?v=3"></script>
+<div class="modal-backdrop" id="avito-modal" onclick="if(event.target.id==='avito-modal') closeAvitoModal()">
+    <div class="modal" style="text-align: center;">
+        <button type="button" class="modal-close" onclick="closeAvitoModal()">&times;</button>
+        <div style="width: 52px; height: 52px; border-radius: 14px; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 24px;"></div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 10px;">Профиль на Авито в разработке</h3>
+        <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 22px;">
+            Сейчас мы обновляем витрину актуальных объектов и новостроек. Вы можете запросить подборку квартир под ваш бюджет напрямую у Анжелики.
+        </p>
+        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="closeAvitoModal(); openModal('Запрос подборки объектов (Авито)');">Запросить подборку объектов</button>
+    </div>
+</div>
+<script src="script.js?v=4"></script>
 </body>
 </html>
+
 
 
 

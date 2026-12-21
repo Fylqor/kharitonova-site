@@ -278,3 +278,11 @@ document.getElementById('modal').addEventListener('click', (e) => {
 
 
 
+
+function openAvitoModal() {
+    document.getElementById('avito-modal').classList.add('open');
+}
+
+function closeAvitoModal() {
+    document.getElementById('avito-modal').classList.remove('open');
+}
