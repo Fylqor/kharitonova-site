@@ -210,3 +210,64 @@ footer { padding: 44px 0 36px; border-top: 1px solid var(--border); margin-top: 
 
 
 
+
+/* МОБИЛЬНАЯ ОПТИМИЗАЦИЯ */
+.mobile-sticky-bar {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-bottom: 76px;
+    }
+    .logo span {
+        display: none;
+    }
+    .hero {
+        padding: 28px 0 44px;
+    }
+    .hero-actions {
+        flex-direction: column;
+    }
+    .hero-actions .btn {
+        width: 100%;
+    }
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .bento-card, .tool-box, .trust-item {
+        padding: 20px;
+    }
+    .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .filter-btn {
+        flex-shrink: 0;
+    }
+    .form-group input, .form-group textarea {
+        font-size: 16px;
+    }
+    .mobile-sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        padding: 10px 14px;
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr;
+        gap: 10px;
+        z-index: 95;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .mobile-sticky-bar .btn {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+}
