@@ -104,6 +104,7 @@ let currentRate = 6;
 const priceRange = document.getElementById('price-range');
 const downRange = document.getElementById('down-range');
 const yearsRange = document.getElementById('years-range');
+const rateRange = document.getElementById('rate-range');
 
 function formatRub(num) {
     return Math.round(num).toLocaleString('ru-RU') + ' ₽';
@@ -122,6 +123,7 @@ function updateMortgage() {
     document.getElementById('price-val').textContent = formatRub(price);
     document.getElementById('down-val').textContent = formatRub(down);
     document.getElementById('years-val').textContent = years + ' лет';
+    if (document.getElementById('rate-val')) document.getElementById('rate-val').textContent = currentRate + '%';
     document.getElementById('loan-amount').textContent = formatRub(loan);
 
     const monthlyRate = currentRate / 12 / 100;
@@ -138,10 +140,12 @@ document.querySelectorAll('.rate-pill').forEach(pill => {
         document.querySelectorAll('.rate-pill').forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         currentRate = Number(pill.dataset.rate);
+        if (rateRange) rateRange.value = currentRate;
         updateMortgage();
     });
 });
 
+if (rateRange) rateRange.addEventListener('input', () => { currentRate = Number(rateRange.value); document.querySelectorAll('.rate-pill').forEach(p => p.classList.remove('active')); updateMortgage(); });
 [priceRange, downRange, yearsRange].forEach(el => el.addEventListener('input', updateMortgage));
 updateMortgage();
 
@@ -235,5 +239,6 @@ async function handleFormSubmit(e) {
 document.getElementById('modal').addEventListener('click', (e) => {
     if (e.target.id === 'modal') closeModal();
 });
+
 
 
